@@ -1,8 +1,32 @@
-const CACHE_NAME = "the-queens-card-v4";
+const CACHE_NAME = "the-queens-card-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./editorial-hero.html"
+  "./style.css",
+  "./app.js",
+  "./assets/anthony_hero.jpg",
+  "./assets/g_portrait.jpg",
+  "./assets/g_couple1.jpg",
+  "./assets/g_couple2.jpg",
+  "./assets/g_mariage.jpg",
+  "./assets/g_event.jpg",
+  "./assets/g_reportage.jpg",
+  "./assets/logo_full.png",
+  "./assets/q_mark.png",
+  "./assets/pages/p01.jpg",
+  "./assets/pages/p02.jpg",
+  "./assets/pages/p03.jpg",
+  "./assets/pages/p04.jpg",
+  "./assets/pages/p05.jpg",
+  "./assets/pages/p06.jpg",
+  "./assets/pages/p07.jpg",
+  "./assets/pages/p08.jpg",
+  "./assets/pages/p09.jpg",
+  "./assets/pages/p10.jpg",
+  "./assets/pages/p11.jpg",
+  "./assets/pages/p12.jpg",
+  "./assets/pages/p13.jpg",
+  "./assets/pages/p14.jpg"
 ];
 
 self.addEventListener("install", (event) => {
