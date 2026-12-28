@@ -399,10 +399,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 12%;
     display: block;
   }
-  .tile-collage img:first-child { grid-row: 1 / -1; }
+  .tile-collage img:first-child { grid-row: 1 / -1; object-position: center 18%; }
 
   .tile-cap {
     position: relative;
@@ -423,28 +423,53 @@
   .tile-cap strong span:last-child { color: var(--gold-ink); }
   .tile-cap small { font-size: 10px; color: var(--muted); }
 
-  /* Expandable Socials Accordion */
-  .social-acc {
+  /* Always-visible Social Networks Row */
+  .social-section {
+    display: grid;
+    gap: 6px;
+  }
+  .social-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .social-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
-    overflow: hidden;
-    transition: border-color .18s;
+    min-width: 0;
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1), border-color .24s cubic-bezier(0.22, 1, 0.36, 1), background-color .24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .24s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .social-acc.open { border-color: var(--gold-border); }
-
-  .social-toggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 11px;
-    text-align: left;
+  .social-link:hover {
+    border-color: var(--gold-border);
+    background: var(--hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
   }
-  .social-toggle:hover { background: var(--hover); }
   .social-ico {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     background: var(--gold-soft);
     color: var(--gold-ink);
@@ -452,29 +477,11 @@
     place-items: center;
     flex: none;
   }
-  .social-ico svg { width: 16px; height: 16px; }
+  .social-ico svg { width: 17px; height: 17px; }
   .social-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
-  .social-txt strong { font-size: 12px; font-weight: 700; }
-  .social-txt small { font-size: 10px; color: var(--muted); }
-  .chev { color: var(--gold-ink); display: grid; place-items: center; transition: transform .22s ease; }
-  .social-acc.open .chev { transform: rotate(180deg); }
-
-  .social-drawer {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows .24s ease;
-  }
-  .social-acc.open .social-drawer { grid-template-rows: 1fr; }
-  .social-drawer-in { overflow: hidden; display: grid; }
-  .social-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 11px;
-    border-top: 1px solid var(--line);
-  }
-  .social-link:hover { background: var(--hover); }
-  .social-link .arrow { color: var(--muted); font-size: 15px; }
+  .social-txt strong { font-size: 12px; font-weight: 700; line-height: 1.15; }
+  .social-txt small { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .social-link .arrow { color: var(--gold-ink); font-size: 13px; flex: none; }
 
   /* Footer */
   footer {
@@ -627,10 +634,40 @@
   .filter-pill:hover { border-color: var(--gold-border); color: var(--ink); }
   .filter-pill:active { transform: scale(0.95); }
   .filter-pill.active { background: var(--gold); border-color: var(--gold); color: #0A0A0A; }
-  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .gallery-item { border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: #0A0A0A; aspect-ratio: 4/5; position: relative; }
-  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .gallery-item span { position: absolute; left: 6px; bottom: 6px; background: rgba(10,10,10,0.78); color: #FFF; padding: 2px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 600; }
+  .gallery-grid {
+    columns: 2;
+    column-gap: 8px;
+  }
+  .gallery-item {
+    display: block;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0A0A0A;
+    position: relative;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .gallery-item span {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    background: rgba(10, 10, 10, 0.80);
+    color: #FFFFFF;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
   .full-view { width: 100%; max-height: 70dvh; object-fit: contain; border-radius: 10px; background: #0A0A0A; border: 1px solid var(--line); }
   .caption-center { text-align: center; font-size: 12px; color: var(--muted); margin: 0; }
 
@@ -645,7 +682,6 @@
     .c-row a { font-size: 11.5px; }
     .tile { grid-template-rows: 64px auto; }
     .tile-cap { padding: 5px 8px; }
-    .social-toggle { padding: 6px 10px; }
   }
 
   @media (max-height: 640px) {
@@ -659,7 +695,6 @@
     .c-row { padding: 4px 8px; }
     .tile { grid-template-rows: 54px auto; }
     .tile-q { width: 34px; height: 34px; }
-    .social-toggle { padding: 5px 9px; }
     footer { padding-top: 4px; }
   }
 
@@ -668,10 +703,10 @@
   :root {
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  body, .shell, .hero-scrim-bottom, .contact-strip, .tile, .tile-cap, .social-acc, dialog#sheet, .sheethead {
+  body, .shell, .hero-scrim-bottom, .contact-strip, .tile, .tile-cap, dialog#sheet, .sheethead {
     transition: background-color .3s var(--ease-smooth), color .28s var(--ease-smooth), border-color .28s var(--ease-smooth);
   }
-  .pill-primary, .icon-circle, .btn-outline, .theme-btn, .langs button, .social-toggle, .social-link, .copy-btn, .pdf-nav button {
+  .pill-primary, .icon-circle, .btn-outline, .theme-btn, .langs button, .social-link, .copy-btn, .pdf-nav button {
     transition: transform .22s var(--ease-smooth), background-color .24s var(--ease-smooth), border-color .24s var(--ease-smooth), color .24s var(--ease-smooth), opacity .22s var(--ease-smooth), box-shadow .24s var(--ease-smooth);
   }
   .pill-primary:active, .icon-circle:active, .btn-outline:active, .tile:active, .social-link:active, .pdf-nav button:active {
@@ -689,21 +724,6 @@
   }
   .tile:hover .tile-collage img, .gallery-item:hover img {
     transform: scale(1.06);
-  }
-  .social-drawer {
-    transition: grid-template-rows .36s var(--ease-smooth);
-  }
-  .social-drawer-in {
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity .28s var(--ease-smooth), transform .32s var(--ease-smooth);
-  }
-  .social-acc.open .social-drawer-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .chev {
-    transition: transform .34s var(--ease-smooth);
   }
   .toast {
     transition: opacity .28s var(--ease-smooth), transform .34s var(--ease-smooth);
@@ -837,42 +857,29 @@
       </button>
     </section>
 
-    <section class="social-acc" id="social-acc">
-      <button class="social-toggle" id="social-toggle" type="button" aria-expanded="false" aria-controls="social-drawer">
-        <div class="social-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        </div>
-        <div class="social-txt">
-          <strong data-i18n="secSocial">Réseaux sociaux</strong>
-          <small>Instagram · Facebook</small>
-        </div>
-        <span class="chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-      </button>
-      <div class="social-drawer" id="social-drawer">
-        <div class="social-drawer-in">
-          <a class="social-link" href="https://www.instagram.com/the_queens_photography/" target="_blank" rel="noopener noreferrer">
-            <div class="social-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </div>
-            <div class="social-txt">
-              <strong>Instagram</strong>
-              <small>@the_queens_photography</small>
-            </div>
-            <span class="arrow">↗</span>
-          </a>
-          <a class="social-link" href="https://www.facebook.com/share/1HvXzRxQTU/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-            <div class="social-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </div>
-            <div class="social-txt">
-              <strong>Facebook</strong>
-              <small>The Queens Photography</small>
-            </div>
-            <span class="arrow">↗</span>
-          </a>
-        </div>
+    <section class="social-section" aria-label="Réseaux sociaux">
+      <h2 class="social-head" data-i18n="secSocial">Réseaux sociaux</h2>
+      <div class="social-grid">
+        <a class="social-link" href="https://www.instagram.com/the_queens_photography/" target="_blank" rel="noopener noreferrer">
+          <div class="social-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="social-txt">
+            <strong>Instagram</strong>
+            <small>@the_queens…</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/share/1HvXzRxQTU/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <div class="social-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <div class="social-txt">
+            <strong>Facebook</strong>
+            <small>The Queens</small>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
       </div>
     </section>
 
@@ -1106,13 +1113,7 @@ document.querySelectorAll(".langs button").forEach(b => b.addEventListener("clic
 document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", () => copyText(btn.dataset.copy, btn)));
 document.getElementById("save-vcf").addEventListener("click", downloadVCard);
 
-// Social accordion
-const socialAcc = document.getElementById("social-acc");
-const socialToggle = document.getElementById("social-toggle");
-socialToggle.addEventListener("click", () => {
-  const isOpen = socialAcc.classList.toggle("open");
-  socialToggle.setAttribute("aria-expanded", String(isOpen));
-});
+
 
 // Sheet dialog controller
 const sheet = document.getElementById("sheet");
@@ -1176,7 +1177,19 @@ document.getElementById("open-address").addEventListener("click", () => {
   });
 });
 
-// QR Code modal
+// Compact ASCII vCard for QR code (< 190 bytes so qrcodejs never overflows and scans instantly)
+const QR_VCARD = [
+  "BEGIN:VCARD",
+  "VERSION:3.0",
+  "N:Bukasa Booz;Anthony;;;",
+  "FN:Anthony Bukasa Booz",
+  "ORG:The Queens Photography",
+  "TEL:+243977758673",
+  "EMAIL:bukasaboozanthony@gmail.com",
+  "END:VCARD"
+].join("\n");
+
+// QR Code modal (uses qrcodejs with compact payload + automatic image fallback)
 document.getElementById("open-qr").addEventListener("click", () => {
   openSheet(() => {
     const t = I18N[lang];
@@ -1187,10 +1200,33 @@ document.getElementById("open-qr").addEventListener("click", () => {
       <button class="pill-primary" style="width:100%" id="qr-dl-vcf" type="button">${t.qrSaveBtn}</button>
     `;
     const box = document.getElementById("qr-container");
+    let rendered = false;
     if (typeof QRCode !== "undefined") {
-      new QRCode(box, { text: VCARD_TEXT, width: 210, height: 210, colorDark: "#0A0A0A", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M });
-    } else {
-      box.innerHTML = `<p style="color:#0A0A0A;font-size:12px;margin:0;padding:24px 12px;text-align:center;">+243 977 758 673<br>bukasaboozanthony@gmail.com</p>`;
+      try {
+        new QRCode(box, {
+          text: QR_VCARD,
+          width: 210,
+          height: 210,
+          colorDark: "#0A0A0A",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+        rendered = true;
+      } catch (err) {
+        box.innerHTML = "";
+        rendered = false;
+      }
+    }
+    if (!rendered) {
+      const img = document.createElement("img");
+      img.width = 210;
+      img.height = 210;
+      img.alt = "QR Code — Anthony Bukasa Booz";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=" + encodeURIComponent(QR_VCARD);
+      img.onerror = () => {
+        box.innerHTML = `<p style="color:#0A0A0A;font-size:12px;margin:0;padding:24px 12px;text-align:center;">+243 977 758 673<br>bukasaboozanthony@gmail.com</p>`;
+      };
+      box.appendChild(img);
     }
     document.getElementById("qr-dl-vcf").addEventListener("click", downloadVCard);
   });
