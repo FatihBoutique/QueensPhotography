@@ -49,12 +49,20 @@
 
   * { box-sizing: border-box; }
 
-  body {
+  html, body {
+    height: 100%;
+    height: 100dvh;
     margin: 0;
+    overflow: hidden;
+  }
+
+  body {
     background: var(--bg-outer);
     color: var(--ink);
     font: 14px/1.38 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    display: grid;
+    place-items: center;
   }
 
   button, a { font: inherit; color: inherit; }
@@ -63,8 +71,10 @@
   button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .shell {
-    max-width: 430px;
-    min-height: 100dvh;
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    max-height: 100dvh;
     margin: 0 auto;
     background: var(--paper);
     display: flex;
@@ -74,11 +84,21 @@
   }
 
   @media (min-width: 480px) {
-    body { padding: 16px 0; }
+    body { padding: 14px; }
     .shell {
-      min-height: auto;
+      max-width: min(460px, 92vw);
+      height: min(calc(100dvh - 28px), 940px);
+      max-height: calc(100dvh - 28px);
       border-radius: 26px;
       border: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 700px) and (min-height: 820px) {
+    .shell {
+      max-width: min(500px, 78vw);
+      height: min(calc(100dvh - 36px), 980px);
+      max-height: calc(100dvh - 36px);
     }
   }
 
@@ -86,10 +106,11 @@
   .hero {
     position: relative;
     width: 100%;
-    height: clamp(320px, 52dvh, 465px);
+    flex: 1 1 46%;
+    min-height: 170px;
+    max-height: 54%;
     background: #1B2028;
     overflow: hidden;
-    flex: none;
   }
 
   .hero-photo {
@@ -253,18 +274,22 @@
 
   /* Lower Content Body */
   .body {
-    padding: 8px 14px max(12px, env(safe-area-inset-bottom));
+    flex: 1 1 54%;
+    min-height: 0;
+    padding: clamp(6px, 1.1dvh, 12px) clamp(12px, 3.6vw, 16px) max(clamp(7px, 1.2dvh, 14px), env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    gap: clamp(6px, 1dvh, 10px);
-    flex: 1;
+    justify-content: space-between;
+    gap: clamp(5px, 1dvh, 11px);
+    overflow: hidden;
   }
 
   /* Action Bar: Pill CTA + circular icons */
   .cta-row {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: clamp(5px, 1.8vw, 8px);
+    flex: none;
   }
 
   .pill-primary {
@@ -343,7 +368,9 @@
   .tiles {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: clamp(6px, 2vw, 10px);
+    flex: 1 1 auto;
+    min-height: 92px;
   }
 
   .tile {
@@ -352,13 +379,17 @@
     border-radius: 12px;
     overflow: hidden;
     text-align: left;
-    display: grid;
-    grid-template-rows: clamp(104px, 16.5dvh, 146px) auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
     transition: border-color .18s, transform .15s;
   }
   .tile:hover { border-color: var(--gold-border); transform: translateY(-1px); }
 
   .tile-brand {
+    flex: 1 1 auto;
+    min-height: 52px;
     background: radial-gradient(circle at 50% 45%, #1E1A0E 0%, #0A0A0A 80%);
     display: flex;
     flex-direction: column;
@@ -387,13 +418,14 @@
   }
 
   .tile-collage {
+    flex: 1 1 auto;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     grid-template-rows: 1fr 1fr;
     gap: 2px;
     background: #0A0A0A;
     overflow: hidden;
-    min-height: 0;
+    min-height: 52px;
   }
   .tile-collage img {
     width: 100%;
@@ -407,11 +439,12 @@
   .tile-cap {
     position: relative;
     z-index: 2;
+    flex: none;
     background: var(--surface);
-    padding: 9px 11px;
+    padding: clamp(5px, 1dvh, 9px) 10px;
     border-top: 1px solid var(--line);
     display: grid;
-    gap: 2px;
+    gap: 1px;
   }
   .tile-cap strong {
     font-size: 12px;
@@ -426,9 +459,8 @@
   /* Always-visible Social Networks Row */
   .social-section {
     display: grid;
-    gap: 7px;
-    margin-top: auto;
-    padding-top: 4px;
+    gap: clamp(4px, 0.8dvh, 7px);
+    flex: none;
   }
   .social-head {
     display: flex;
@@ -456,7 +488,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 14px;
+    padding: clamp(7px, 1.4dvh, 13px) 13px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 13px;
@@ -487,8 +519,9 @@
 
   /* Footer */
   footer {
-    margin-top: 2px;
-    padding-top: 7px;
+    flex: none;
+    margin-top: 0;
+    padding-top: clamp(4px, 0.8dvh, 7px);
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -673,36 +706,25 @@
   .full-view { width: 100%; max-height: 70dvh; object-fit: contain; border-radius: 10px; background: #0A0A0A; border: 1px solid var(--line); }
   .caption-center { text-align: center; font-size: 12px; color: var(--muted); margin: 0; }
 
-  /* Single-screen mobile compression */
-  @media (max-height: 760px) {
-    .hero { height: clamp(265px, 47dvh, 355px); }
-    .hero-caption h1 { font-size: clamp(16.5px, 4.5vw, 19px); }
-    .body { gap: 6px; padding: 6px 12px max(8px, env(safe-area-inset-bottom)); }
-    .pill-primary { height: 38px; font-size: 12.5px; }
-    .icon-circle { width: 37px; height: 37px; }
-    .c-row { padding: 5px 9px; }
-    .c-row a { font-size: 11.5px; }
-    .tile { grid-template-rows: 86px auto; }
-    .tile-cap { padding: 5px 8px; }
-    .social-link { padding: 9px 11px; }
-    .social-ico { width: 32px; height: 32px; }
-  }
-
+  /* Ultra-short phone safety scaling */
   @media (max-height: 640px) {
-    .hero { height: 230px; }
+    .hero { flex: 1 1 40%; min-height: 150px; }
+    .hero-photo { padding-top: 20px; }
     .hero-eyebrow { font-size: 8.5px; }
     .hero-caption h1 { font-size: 16px; }
-    .hero-sub { font-size: 11px; }
-    .body { gap: 4px; padding: 5px 11px max(6px, env(safe-area-inset-bottom)); }
-    .pill-primary { height: 35px; font-size: 12px; }
+    .hero-sub { font-size: 10.5px; }
+    .pill-primary { height: 36px; font-size: 12px; }
     .icon-circle { width: 34px; height: 34px; }
-    .c-row { padding: 4px 8px; }
-    .tile { grid-template-rows: 66px auto; }
-    .tile-q { width: 38px; height: 38px; }
+    .icon-circle svg { width: 15px; height: 15px; }
+    .tile-q { width: 36px; height: 36px; }
+    .tile-cap strong { font-size: 11px; }
+    .tile-cap small { font-size: 9px; }
     .social-grid { gap: 5px; }
-    .social-link { padding: 7px 10px; }
-    .social-ico { width: 28px; height: 28px; }
-    footer { padding-top: 4px; }
+    .social-ico { width: 30px; height: 30px; }
+    .social-ico svg { width: 15px; height: 15px; }
+    .social-txt strong { font-size: 11.5px; }
+    .social-txt small { font-size: 9.5px; }
+    footer strong, footer button { font-size: 8.5px; }
   }
 
 
@@ -960,6 +982,8 @@ const I18N = {
     qrTitle: "Scanner pour ouvrir la carte",
     qrSub: "Pointez votre appareil photo vers le QR code pour ouvrir directement cette carte de visite numérique.",
     qrCopyBtn: "Copier le lien de la carte",
+    qrDlBtn: "Télécharger le QR (PNG)",
+    qrDownloaded: "Image QR téléchargée !",
     qrCopied: "Lien de la carte copié !",
     qrLocalHint: "Une fois en ligne, ce QR code pointera automatiquement vers l’URL de la carte.",
     addrTitle: "Adresse du studio",
@@ -999,6 +1023,8 @@ const I18N = {
     qrTitle: "Scan to Open Card",
     qrSub: "Point your phone camera at the QR code to open this digital business card directly.",
     qrCopyBtn: "Copy Card Link",
+    qrDlBtn: "Download QR (PNG)",
+    qrDownloaded: "QR image downloaded!",
     qrCopied: "Card link copied!",
     qrLocalHint: "Once hosted online, this QR code will automatically point to your live card URL.",
     addrTitle: "Studio Address",
@@ -1203,7 +1229,14 @@ document.getElementById("open-qr").addEventListener("click", () => {
       <p class="sub">${t.qrSub}</p>
       <div class="qr-box" id="qr-container"></div>
       ${isPlaceholder ? `<p class="caption-center" style="font-size:10.5px;">${t.qrLocalHint}</p>` : ""}
-      <button class="pill-primary" style="width:100%" id="qr-copy-url" type="button">${t.qrCopyBtn}</button>
+      <button class="pill-primary" style="width:100%" id="qr-dl-img" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>${t.qrDlBtn}</span>
+      </button>
+      <button class="btn-outline" style="width:100%" id="qr-copy-url" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>${t.qrCopyBtn}</span>
+      </button>
     `;
     const box = document.getElementById("qr-container");
     let rendered = false;
@@ -1227,6 +1260,7 @@ document.getElementById("open-qr").addEventListener("click", () => {
       const img = document.createElement("img");
       img.width = 210;
       img.height = 210;
+      img.crossOrigin = "anonymous";
       img.alt = "QR Code — The Queens Photography";
       img.src = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=" + encodeURIComponent(qrTargetUrl);
       img.onerror = () => {
@@ -1234,6 +1268,39 @@ document.getElementById("open-qr").addEventListener("click", () => {
       };
       box.appendChild(img);
     }
+
+    document.getElementById("qr-dl-img").addEventListener("click", () => {
+      const qrCanvas = box.querySelector("canvas");
+      const qrImg = box.querySelector("img");
+      const source = qrCanvas || qrImg;
+      if (!source) return;
+
+      const size = 512;
+      const pad = 44;
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = size + pad * 2;
+      outCanvas.height = size + pad * 2;
+      const ctx = outCanvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+      try {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(source, pad, pad, size, size);
+        const link = document.createElement("a");
+        link.download = "The_Queens_Photography_QR.png";
+        link.href = outCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(t.qrDownloaded);
+      } catch (err) {
+        if (qrImg && qrImg.src) {
+          window.open(qrImg.src, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
     document.getElementById("qr-copy-url").addEventListener("click", (e) => {
       copyText(qrTargetUrl, e.currentTarget);
       showToast(t.qrCopied);
