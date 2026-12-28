@@ -86,7 +86,7 @@
   .hero {
     position: relative;
     width: 100%;
-    height: clamp(300px, 49dvh, 430px);
+    height: clamp(320px, 52dvh, 465px);
     background: #1B2028;
     overflow: hidden;
     flex: none;
@@ -353,7 +353,7 @@
     overflow: hidden;
     text-align: left;
     display: grid;
-    grid-template-rows: clamp(72px, 12.5dvh, 96px) 1fr;
+    grid-template-rows: clamp(104px, 16.5dvh, 146px) auto;
     transition: border-color .18s, transform .15s;
   }
   .tile:hover { border-color: var(--gold-border); transform: translateY(-1px); }
@@ -367,8 +367,8 @@
     gap: 3px;
   }
   .tile-q {
-    width: clamp(44px, 7.6dvh, 60px);
-    height: clamp(44px, 7.6dvh, 60px);
+    width: clamp(54px, 9dvh, 72px);
+    height: clamp(54px, 9dvh, 72px);
     filter: drop-shadow(0 3px 14px rgba(232, 185, 35, 0.30));
     transition: transform .36s cubic-bezier(0.22, 1, 0.36, 1), filter .36s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -408,7 +408,7 @@
     position: relative;
     z-index: 2;
     background: var(--surface);
-    padding: 8px 10px;
+    padding: 9px 11px;
     border-top: 1px solid var(--line);
     display: grid;
     gap: 2px;
@@ -426,7 +426,9 @@
   /* Always-visible Social Networks Row */
   .social-section {
     display: grid;
-    gap: 6px;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 4px;
   }
   .social-head {
     display: flex;
@@ -454,7 +456,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 9px 10px;
+    padding: 11px 11px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -485,8 +487,8 @@
 
   /* Footer */
   footer {
-    margin-top: auto;
-    padding-top: 6px;
+    margin-top: 2px;
+    padding-top: 7px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -673,14 +675,14 @@
 
   /* Single-screen mobile compression */
   @media (max-height: 760px) {
-    .hero { height: clamp(250px, 45dvh, 330px); }
+    .hero { height: clamp(265px, 47dvh, 355px); }
     .hero-caption h1 { font-size: clamp(16.5px, 4.5vw, 19px); }
     .body { gap: 6px; padding: 6px 12px max(8px, env(safe-area-inset-bottom)); }
     .pill-primary { height: 38px; font-size: 12.5px; }
     .icon-circle { width: 37px; height: 37px; }
     .c-row { padding: 5px 9px; }
     .c-row a { font-size: 11.5px; }
-    .tile { grid-template-rows: 64px auto; }
+    .tile { grid-template-rows: 86px auto; }
     .tile-cap { padding: 5px 8px; }
   }
 
@@ -693,8 +695,8 @@
     .pill-primary { height: 35px; font-size: 12px; }
     .icon-circle { width: 34px; height: 34px; }
     .c-row { padding: 4px 8px; }
-    .tile { grid-template-rows: 54px auto; }
-    .tile-q { width: 34px; height: 34px; }
+    .tile { grid-template-rows: 66px auto; }
+    .tile-q { width: 38px; height: 38px; }
     footer { padding-top: 4px; }
   }
 
@@ -906,6 +908,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// Optional: set your hosted card URL here (automatically uses the live page URL once hosted online)
+const WEB_CARD_URL = "";
 const PORTFOLIO_PDF_URL = "https://drive.google.com/file/d/1Uwxqipx9zGIE11cjfWsBhuzj3VZmBA1y/view?usp=sharing";
 const STUDIO_MAPS_URL = "https://maps.app.goo.gl/B47ghUrJPH84N1HWA";
 const STUDIO_ADDRESS_TEXT = "Avenue Bonga N°3, Commune : Kalamu, réf. : SK Victoire, Kinshasa, RD Congo";
@@ -948,9 +952,11 @@ const I18N = {
     secSocial: "Réseaux sociaux",
     copied: "Copié !",
     vcfSaved: "Contact enregistré (.vcf)",
-    qrTitle: "Scanner pour enregistrer",
-    qrSub: "Pointez votre appareil photo vers le QR code pour ajouter Anthony Bukasa Booz à vos contacts.",
-    qrSaveBtn: "Télécharger la fiche .vcf",
+    qrTitle: "Scanner pour ouvrir la carte",
+    qrSub: "Pointez votre appareil photo vers le QR code pour ouvrir directement cette carte de visite numérique.",
+    qrCopyBtn: "Copier le lien de la carte",
+    qrCopied: "Lien de la carte copié !",
+    qrLocalHint: "Une fois en ligne, ce QR code pointera automatiquement vers l’URL de la carte.",
     addrTitle: "Adresse du studio",
     addrSub: "Consultez l’adresse ci-dessous puis ouvrez l’itinéraire sur Google Maps.",
     addrStreet: "Avenue Bonga N°3",
@@ -985,9 +991,11 @@ const I18N = {
     secSocial: "Social Networks",
     copied: "Copied!",
     vcfSaved: "Contact saved (.vcf)",
-    qrTitle: "Scan to Save Contact",
-    qrSub: "Point your phone camera at the QR code to add Anthony Bukasa Booz directly to your contacts.",
-    qrSaveBtn: "Download .vcf Card",
+    qrTitle: "Scan to Open Card",
+    qrSub: "Point your phone camera at the QR code to open this digital business card directly.",
+    qrCopyBtn: "Copy Card Link",
+    qrCopied: "Card link copied!",
+    qrLocalHint: "Once hosted online, this QR code will automatically point to your live card URL.",
     addrTitle: "Studio Address",
     addrSub: "Review the address below, then open directions in Google Maps.",
     addrStreet: "Avenue Bonga N°3",
@@ -1177,39 +1185,32 @@ document.getElementById("open-address").addEventListener("click", () => {
   });
 });
 
-// Compact ASCII vCard for QR code (< 190 bytes so qrcodejs never overflows and scans instantly)
-const QR_VCARD = [
-  "BEGIN:VCARD",
-  "VERSION:3.0",
-  "N:Bukasa Booz;Anthony;;;",
-  "FN:Anthony Bukasa Booz",
-  "ORG:The Queens Photography",
-  "TEL:+243977758673",
-  "EMAIL:bukasaboozanthony@gmail.com",
-  "END:VCARD"
-].join("\n");
-
-// QR Code modal (uses qrcodejs with compact payload + automatic image fallback)
+// QR Code modal: encodes the LIVE WEB CARD URL (not a .vcf file)
 document.getElementById("open-qr").addEventListener("click", () => {
   openSheet(() => {
     const t = I18N[lang];
+    const isHttp = location.protocol === "http:" || location.protocol === "https:";
+    const qrTargetUrl = WEB_CARD_URL || (isHttp ? location.href : "https://the-queens-photography.card");
+    const isPlaceholder = !WEB_CARD_URL && !isHttp;
+
     panel.innerHTML = `
       <h2>${t.qrTitle}</h2>
       <p class="sub">${t.qrSub}</p>
       <div class="qr-box" id="qr-container"></div>
-      <button class="pill-primary" style="width:100%" id="qr-dl-vcf" type="button">${t.qrSaveBtn}</button>
+      ${isPlaceholder ? `<p class="caption-center" style="font-size:10.5px;">${t.qrLocalHint}</p>` : ""}
+      <button class="pill-primary" style="width:100%" id="qr-copy-url" type="button">${t.qrCopyBtn}</button>
     `;
     const box = document.getElementById("qr-container");
     let rendered = false;
     if (typeof QRCode !== "undefined") {
       try {
         new QRCode(box, {
-          text: QR_VCARD,
+          text: qrTargetUrl,
           width: 210,
           height: 210,
           colorDark: "#0A0A0A",
           colorLight: "#FFFFFF",
-          correctLevel: QRCode.CorrectLevel.L
+          correctLevel: QRCode.CorrectLevel.M
         });
         rendered = true;
       } catch (err) {
@@ -1221,14 +1222,17 @@ document.getElementById("open-qr").addEventListener("click", () => {
       const img = document.createElement("img");
       img.width = 210;
       img.height = 210;
-      img.alt = "QR Code — Anthony Bukasa Booz";
-      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=" + encodeURIComponent(QR_VCARD);
+      img.alt = "QR Code — The Queens Photography";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=" + encodeURIComponent(qrTargetUrl);
       img.onerror = () => {
-        box.innerHTML = `<p style="color:#0A0A0A;font-size:12px;margin:0;padding:24px 12px;text-align:center;">+243 977 758 673<br>bukasaboozanthony@gmail.com</p>`;
+        box.innerHTML = `<p style="color:#0A0A0A;font-size:11.5px;margin:0;padding:24px 12px;text-align:center;word-break:break-all;">${qrTargetUrl}</p>`;
       };
       box.appendChild(img);
     }
-    document.getElementById("qr-dl-vcf").addEventListener("click", downloadVCard);
+    document.getElementById("qr-copy-url").addEventListener("click", (e) => {
+      copyText(qrTargetUrl, e.currentTarget);
+      showToast(t.qrCopied);
+    });
   });
 });
 
