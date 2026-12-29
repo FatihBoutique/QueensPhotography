@@ -1,5 +1,5 @@
 // Optional: set your hosted card URL here (automatically uses the live page URL once hosted online)
-const WEB_CARD_URL = "";
+const WEB_CARD_URL = "https://fatihboutique.github.io/QueensPhotography/";
 const PORTFOLIO_PDF_URL = "https://drive.google.com/file/d/1Uwxqipx9zGIE11cjfWsBhuzj3VZmBA1y/view?usp=sharing";
 const STUDIO_MAPS_URL = "https://maps.app.goo.gl/B47ghUrJPH84N1HWA";
 const STUDIO_ADDRESS_TEXT = "Avenue Bonga N°3, Commune : Kalamu, réf. : SK Victoire, Kinshasa, RD Congo";
