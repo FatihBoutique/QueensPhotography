@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-queens-card-v6";
+const CACHE_NAME = "the-queens-card-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
