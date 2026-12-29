@@ -22,17 +22,27 @@ const PDF_PAGES = [
 ];
 
 const GALLERY_ITEMS = [
-  { id: "p_smile",   cat: "portraits", fr: "Portraits",  en: "Portraits",   src: "assets/g_portrait_smile.jpg" },
-  { id: "c_black",   cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_black.jpg" },
-  { id: "c_white",   cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_white.jpg" },
-  { id: "m_kiss",    cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_kiss.jpg" },
-  { id: "m_veil",    cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_veil.jpg" },
-  { id: "m_bride1",  cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_bride1.jpg" },
-  { id: "m_bride2",  cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_bride2.jpg" },
-  { id: "m_walk1",   cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_walk1.jpg" },
-  { id: "m_walk2",   cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_walk2.jpg" },
-  { id: "event",     cat: "events",    fr: "Événements", en: "Events",      src: "assets/g_event.jpg" },
-  { id: "reportage", cat: "reportage", fr: "Reportage",  en: "Documentary", src: "assets/g_reportage.jpg" }
+  { id: "p_smile",      cat: "portraits", fr: "Portraits",  en: "Portraits",   src: "assets/g_portrait_smile.jpg" },
+  { id: "p_studio_blk", cat: "portraits", fr: "Portraits",  en: "Portraits",   src: "assets/g_portrait_studio_black.jpg" },
+  { id: "p_reception",  cat: "portraits", fr: "Portraits",  en: "Portraits",   src: "assets/g_portrait_reception.jpg" },
+  { id: "c_black",      cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_black.jpg" },
+  { id: "c_white",      cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_white.jpg" },
+  { id: "c_studio_wht", cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_studio_white.jpg" },
+  { id: "c_collage",    cat: "couples",   fr: "Couples",    en: "Couples",     src: "assets/g_couple_collage_gold.jpg" },
+  { id: "m_kiss",       cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_kiss.jpg" },
+  { id: "m_bw",         cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_bw.jpg" },
+  { id: "m_palm",       cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_palm.jpg" },
+  { id: "m_reception",  cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_reception.jpg" },
+  { id: "m_veil",       cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_veil.jpg" },
+  { id: "m_bride1",     cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_bride1.jpg" },
+  { id: "m_bride2",     cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_bride2.jpg" },
+  { id: "m_walk1",      cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_walk1.jpg" },
+  { id: "m_walk2",      cat: "mariage",   fr: "Mariage",    en: "Wedding",     src: "assets/g_mariage_walk2.jpg" },
+  { id: "e_green",      cat: "events",    fr: "Événements", en: "Events",      src: "assets/g_event_green_couple.jpg" },
+  { id: "e_family",     cat: "events",    fr: "Événements", en: "Events",      src: "assets/g_event_family.jpg" },
+  { id: "e_blue_hat",   cat: "events",    fr: "Événements", en: "Events",      src: "assets/g_event_blue_hat.jpg" },
+  { id: "event",        cat: "events",    fr: "Événements", en: "Events",      src: "assets/g_event.jpg" },
+  { id: "reportage",    cat: "reportage", fr: "Reportage",  en: "Documentary", src: "assets/g_reportage.jpg" }
 ];
 
 const I18N = {
